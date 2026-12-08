@@ -104,10 +104,10 @@ main{padding-bottom:20px}
 .recs:not(.row) .rec.on{color:var(--acc);background:transparent}
 .recs:not(.row) .rec.on .mk{border:2px solid transparent;background:radial-gradient(circle,rgba(154,214,106,.35),transparent 70%);opacity:1}
 .card.plant{flex-wrap:wrap;padding:10px}
-.colors{position:relative;z-index:2;flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:4px}
-.colorbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 8px;border-radius:999px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--ink2);font-size:12px;font-weight:700;text-align:left}
-.colorbtn img{flex:none;width:28px;height:28px;object-fit:contain}
-.colorbtn .mk{flex:none;width:18px;height:18px;display:grid;place-items:center;font-size:11px;border-radius:50%;border:1.5px dashed currentColor;opacity:.6}
+.colors{position:relative;z-index:2;flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:4px}
+.colorbtn{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px;border-radius:999px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--ink2);font-size:12px;font-weight:700;text-align:left}
+.colorbtn img{flex:none;width:38px;height:38px;object-fit:contain}
+.colorbtn .mk{position:absolute;top:3px;right:3px;width:18px;height:18px;background:rgba(15,26,69,.55);display:grid;place-items:center;font-size:11px;border-radius:50%;border:1.5px dashed currentColor;opacity:.6}
 .colorbtn.on{color:#d4f5b8;border-color:#7fc552;background:linear-gradient(rgba(154,214,106,.26),rgba(154,214,106,.12))}
 .colorbtn.on .mk{border-style:solid;opacity:1}
 .empty{grid-column:1/-1;text-align:center;padding:48px 0;color:var(--ink2)}
@@ -219,6 +219,7 @@ try{
   }
 }catch(e){}
 function save(){localStorage.setItem("petit_book_record2",JSON.stringify(record))}
+function plantGot(x){return x.colorImgs&&x.colorImgs.length?x.colorImgs.every(c=>record.plantColor[x.id+":"+c.label]):!!record.plant[x.id]}
 
 const PAGES={
 creatures:{en:"Creatures",ja:"生物図鑑",sub:"場所・時間・季節から探して、入手・大きさMAXを記録できます。",ph:"名前・場所で検索",
@@ -241,8 +242,8 @@ plants:{en:"Plants",ja:"植物図鑑",sub:"色や品質がちがうものも、�
   text:x=>x.name+(x.colors||[]).join(""),
   sorts:[["no","図鑑順"],["name","名前順"]],sorter:{no:(a,b)=>a.id-b.id,name:(a,b)=>a.name.localeCompare(b.name,"ja")},
   groups:[["記録",[["un","","入手まだ"]],"toggle"]],
-  pass:(x,f)=>!f.un||!record.plant[x.id],
-  progress:()=>`入手 ${Object.keys(record.plant).length} / ${PL.length}`},
+  pass:(x,f)=>!f.un||!plantGot(x),
+  progress:()=>`入手 ${PL.filter(plantGot).length} / ${PL.length}`},
 dishes:{en:"Recipes",ja:"料理",sub:"料理の道具・材料・食べたときの効果から探せます。",ph:"料理名・材料で検索",
   items:DISH,subcats:[["all","すべて"],["鍋","鍋"],["オーブン","オーブン"],["ミキサー","ミキサー"],["その他","その他"]],catOf:x=>x.tool,
   text:x=>x.name+x.ing.map(g=>g.n).join(""),
@@ -292,12 +293,12 @@ function card(x){
     <div class="recs row">${recBtn("cre",x.id,g,"入手")}${recBtn("cmax",x.id,m,"MAX","gold")}</div></li>`;
   }
   if(p==="plants"){
-    const g=record.plant[x.id];
-    const sub=x.colorImgs.length?`${x.colorImgs.length}色`:x.forms.length?`品質${x.forms.length+1}段階`:esc(x.how||"手に入れ方はしらべ中");
+    const g=plantGot(x);
+    const sub=x.colorImgs.length?`${x.colorImgs.filter(c=>record.plantColor[x.id+":"+c.label]).length}/${x.colorImgs.length}色`:x.forms.length?`品質${x.forms.length+1}段階`:esc(x.how||"手に入れ方はしらべ中");
     const tags=`<span>${sub}</span>`+(x.grow?`<span>成長 ${x.grow.h>=24&&x.grow.h%24===0?x.grow.h/24+"日":x.grow.h+"時間"}</span>`:"");
     const colorBtns=x.colorImgs.length?`<div class="colors">${x.colorImgs.map(c=>{
       const on=record.plantColor[x.id+":"+c.label];
-      return `<button type="button" class="colorbtn ${on?"on":""}" data-color="${esc(c.label)}" data-id="${x.id}" aria-pressed="${!!on}" aria-label="${esc(x.name)} ${esc(c.label)} 入手チェック"><span class="mk">${on?"✓":""}</span><img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.remove()"><span>${esc(c.label)}</span></button>`;
+      return `<button type="button" class="colorbtn ${on?"on":""}" data-color="${esc(c.label)}" data-id="${x.id}" aria-pressed="${!!on}" aria-label="${esc(x.name)} ${esc(c.label)} 入手チェック"><span class="mk">${on?"✓":""}</span><img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.remove()"></button>`;
     }).join("")}</div>`:"";
     return `<li class="card plant ${g?"got":""}"><button type="button" class="hit" data-open="${x.id}"></button>
     ${thumb(x.img,x.rar.length?rarCls(x.rar.at(-1)):"")}
@@ -395,12 +396,18 @@ $("list").addEventListener("click",e=>{
   if(cb){
     const key=cb.dataset.id+":"+cb.dataset.color;
     if(record.plantColor[key])delete record.plantColor[key];
-    else{record.plantColor[key]=1;record.plant[cb.dataset.id]=1;}
+    else record.plantColor[key]=1;
     save();render();return;
   }
   const rec=e.target.closest("[data-rec]");
   if(rec){
     const kind=rec.dataset.rec,id=rec.dataset.id;
+    const pl=kind==="plant"?PLby[id]:null;
+    if(pl&&pl.colorImgs.length){
+      const all=plantGot(pl);
+      pl.colorImgs.forEach(c=>{const k=id+":"+c.label;if(all)delete record.plantColor[k];else record.plantColor[k]=1;});
+      save();render();return;
+    }
     if(record[kind][id])delete record[kind][id];else record[kind][id]=1;
     if(kind==="cmax"&&record.cmax[id])record.cre[id]=1;
     if(kind==="cre"&&!record.cre[id])delete record.cmax[id];
