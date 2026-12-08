@@ -103,6 +103,13 @@ main{padding-bottom:20px}
 .recs:not(.row) .rec .mk{width:38px;height:38px;font-size:16px;border:2px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.05)}
 .recs:not(.row) .rec.on{color:var(--acc);background:transparent}
 .recs:not(.row) .rec.on .mk{border:2px solid transparent;background:radial-gradient(circle,rgba(154,214,106,.35),transparent 70%);opacity:1}
+.card.plant{flex-wrap:wrap;padding:10px}
+.colors{position:relative;z-index:2;flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:4px}
+.colorbtn{display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 8px;border-radius:999px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--ink2);font-size:12px;font-weight:700;text-align:left}
+.colorbtn img{flex:none;width:28px;height:28px;object-fit:contain}
+.colorbtn .mk{flex:none;width:18px;height:18px;display:grid;place-items:center;font-size:11px;border-radius:50%;border:1.5px dashed currentColor;opacity:.6}
+.colorbtn.on{color:#d4f5b8;border-color:#7fc552;background:linear-gradient(rgba(154,214,106,.26),rgba(154,214,106,.12))}
+.colorbtn.on .mk{border-style:solid;opacity:1}
 .empty{grid-column:1/-1;text-align:center;padding:48px 0;color:var(--ink2)}
 .more{display:block;margin:18px auto;padding:10px 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.15);background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer}
 .more[hidden]{display:none}
@@ -202,7 +209,7 @@ const MAby={};MA.forEach(x=>MAby[x.id]=x);
 const PLby={};PL.forEach(x=>PLby[x.id]=x);
 
 /* 記録（旧形式からの引き継ぎあり） */
-let record={cre:{},cmax:{},plant:{},dish:{},furn:{}};
+let record={cre:{},cmax:{},plant:{},plantColor:{},dish:{},furn:{}};
 try{
   const v2=JSON.parse(localStorage.getItem("petit_book_record2")||"null");
   if(v2)record=Object.assign(record,v2);
@@ -213,8 +220,6 @@ try{
 }catch(e){}
 function save(){localStorage.setItem("petit_book_record2",JSON.stringify(record))}
 
-const FLOWER_COLORS=(()=>{const c={};PL.forEach(x=>(x.colors||[]).forEach(col=>c[col]=(c[col]||0)+1));
-  return Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b,"ja"));})();
 const PAGES={
 creatures:{en:"Creatures",ja:"生物図鑑",sub:"場所・時間・季節から探して、入手・大きさMAXを記録できます。",ph:"名前・場所で検索",
   items:CRE,subcats:[["all","すべて"],["fish","水生生物"],["bug","陸生生物"],["shore","沿岸生物"]],catOf:x=>x.cat,
@@ -235,9 +240,8 @@ plants:{en:"Plants",ja:"植物図鑑",sub:"色や品質がちがうものも、�
   items:PL,subcats:[["all","すべて"],["作物","作物"],["花","花"],["環境植物","環境植物"],["素材採集","素材採集"],["木の実","木の実"]],catOf:PCAT,
   text:x=>x.name+(x.colors||[]).join(""),
   sorts:[["no","図鑑順"],["name","名前順"]],sorter:{no:(a,b)=>a.id-b.id,name:(a,b)=>a.name.localeCompare(b.name,"ja")},
-  groups:[["記録",[["un","","入手まだ"]],"toggle"],
-    ["花の色",FLOWER_COLORS.map(col=>["color",col,col]),"single"]],
-  pass:(x,f)=>(!f.un||!record.plant[x.id])&&(!f.color||(x.colors||[]).includes(f.color)),
+  groups:[["記録",[["un","","入手まだ"]],"toggle"]],
+  pass:(x,f)=>!f.un||!record.plant[x.id],
   progress:()=>`入手 ${Object.keys(record.plant).length} / ${PL.length}`},
 dishes:{en:"Recipes",ja:"料理",sub:"料理の道具・材料・食べたときの効果から探せます。",ph:"料理名・材料で検索",
   items:DISH,subcats:[["all","すべて"],["鍋","鍋"],["オーブン","オーブン"],["ミキサー","ミキサー"],["その他","その他"]],catOf:x=>x.tool,
@@ -291,10 +295,14 @@ function card(x){
     const g=record.plant[x.id];
     const sub=x.colorImgs.length?`${x.colorImgs.length}色`:x.forms.length?`品質${x.forms.length+1}段階`:esc(x.how||"手に入れ方はしらべ中");
     const tags=`<span>${sub}</span>`+(x.grow?`<span>成長 ${x.grow.h>=24&&x.grow.h%24===0?x.grow.h/24+"日":x.grow.h+"時間"}</span>`:"");
-    return `<li class="card ${g?"got":""}"><button type="button" class="hit" data-open="${x.id}"></button>
+    const colorBtns=x.colorImgs.length?`<div class="colors">${x.colorImgs.map(c=>{
+      const on=record.plantColor[x.id+":"+c.label];
+      return `<button type="button" class="colorbtn ${on?"on":""}" data-color="${esc(c.label)}" data-id="${x.id}" aria-pressed="${!!on}" aria-label="${esc(x.name)} ${esc(c.label)} 入手チェック"><span class="mk">${on?"✓":""}</span><img src="${esc(c.img)}" alt="" loading="lazy" onerror="this.remove()"><span>${esc(c.label)}</span></button>`;
+    }).join("")}</div>`:"";
+    return `<li class="card plant ${g?"got":""}"><button type="button" class="hit" data-open="${x.id}"></button>
     ${thumb(x.img,x.rar.length?rarCls(x.rar.at(-1)):"")}
     <div class="body"><div class="meta"><span class="no">${PCAT(x)}</span></div><h2 class="name">${esc(x.name)}</h2><p class="tags">${tags}</p></div>
-    <div class="recs">${recBtn("plant",x.id,g,"入手")}</div></li>`;
+    <div class="recs">${recBtn("plant",x.id,g,"入手")}</div>${colorBtns}</li>`;
   }
   if(p==="dishes"){
     const g=record.dish[x.id];
@@ -383,12 +391,20 @@ $("sort").addEventListener("change",reset);
 $("more").addEventListener("click",()=>{state.shown+=60;render()});
 
 $("list").addEventListener("click",e=>{
+  const cb=e.target.closest("[data-color]");
+  if(cb){
+    const key=cb.dataset.id+":"+cb.dataset.color;
+    if(record.plantColor[key])delete record.plantColor[key];
+    else{record.plantColor[key]=1;record.plant[cb.dataset.id]=1;}
+    save();render();return;
+  }
   const rec=e.target.closest("[data-rec]");
   if(rec){
     const kind=rec.dataset.rec,id=rec.dataset.id;
     if(record[kind][id])delete record[kind][id];else record[kind][id]=1;
     if(kind==="cmax"&&record.cmax[id])record.cre[id]=1;
     if(kind==="cre"&&!record.cre[id])delete record.cmax[id];
+    if(kind==="plant"&&!record.plant[id])Object.keys(record.plantColor).forEach(k=>{if(k.startsWith(id+":"))delete record.plantColor[k]});
     save();render();return;
   }
   const hit=e.target.closest("[data-open]");if(!hit)return;
@@ -462,8 +478,8 @@ $("importFile").addEventListener("change",async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
     const v=JSON.parse(await f.text());
-    if(v.cre||v.plant||v.dish||v.furn)record=Object.assign({cre:{},cmax:{},plant:{},dish:{},furn:{}},v);
-    else{record={cre:{},cmax:{},plant:{},dish:{},furn:{}};for(const[id,r]of Object.entries(v)){if(r.got)record.cre[id]=1;if(r.max)record.cmax[id]=1;}}
+    if(v.cre||v.plant||v.dish||v.furn)record=Object.assign({cre:{},cmax:{},plant:{},plantColor:{},dish:{},furn:{}},v);
+    else{record={cre:{},cmax:{},plant:{},plantColor:{},dish:{},furn:{}};for(const[id,r]of Object.entries(v)){if(r.got)record.cre[id]=1;if(r.max)record.cmax[id]=1;}}
     save();render();alert("読み込みました");
   }catch(err){alert("読み込めませんでした")}
 });
