@@ -236,14 +236,14 @@ creatures:{en:"Creatures",ja:"生物図鑑",sub:"場所・時間・季節から�
   pass:(x,f)=>(!f.un||!record.cre[x.id])&&(!f.nomax||!record.cmax[x.id])&&(!f.lim||x.limited)
     &&(!f.season||(x.season.includes(f.season)&&!x.season.includes("通年")))
     &&(!f.time||x.time===f.time||x.time==="終日")&&(!f.weather||x.weather===f.weather),
-  progress:()=>`入手 ${Object.keys(record.cre).length} / ${CRE.length}・MAX ${Object.keys(record.cmax).length}`},
+  progress:()=>{const l=subItems(CRE,x=>x.cat);return `入手 ${l.filter(x=>record.cre[x.id]).length} / ${l.length}・MAX ${l.filter(x=>record.cmax[x.id]).length}`}},
 plants:{en:"Plants",ja:"植物図鑑",sub:"色や品質がちがうものも、同じ種類ごとにまとめています。",ph:"名前・色で検索",
   items:PL,subcats:[["all","すべて"],["作物","作物"],["花","花"],["環境植物","環境植物"],["素材採集","素材採集"],["木の実","木の実"]],catOf:PCAT,
   text:x=>x.name+(x.colors||[]).join(""),
   sorts:[["no","図鑑順"],["name","名前順"]],sorter:{no:(a,b)=>a.id-b.id,name:(a,b)=>a.name.localeCompare(b.name,"ja")},
   groups:[["記録",[["un","","入手まだ"]],"toggle"]],
   pass:(x,f)=>!f.un||!plantGot(x),
-  progress:()=>`入手 ${PL.filter(plantGot).length} / ${PL.length}`},
+  progress:()=>{const l=subItems(PL,PCAT);return `入手 ${l.filter(plantGot).length} / ${l.length}`}},
 dishes:{en:"Recipes",ja:"料理",sub:"料理の道具・材料・食べたときの効果から探せます。",ph:"料理名・材料で検索",
   items:DISH,subcats:[["all","すべて"],["鍋","鍋"],["オーブン","オーブン"],["ミキサー","ミキサー"],["その他","その他"]],catOf:x=>x.tool,
   text:x=>x.name+x.ing.map(g=>g.n).join(""),
@@ -255,7 +255,7 @@ dishes:{en:"Recipes",ja:"料理",sub:"料理の道具・材料・食べたとき
     ["効果",[["eff","全力採集","全力採集"],["eff","全力撒き","全力撒き"],["eff","高速耕し","高速耕し"],["eff","釣りパワー","釣りパワー"],["eff","忍び足","忍び足"],["eff","ハッピーシェア","ハッピーシェア"],["eff","なし","効果なし"]],"single"]],
   pass:(x,f)=>(!f.un||!record.dish[x.id])&&(!f.ing||x.ing.some(g=>g.n.includes(f.ing)))
     &&(!f.q||x.ing.some(g=>g.q))&&(!f.eff||(f.eff==="なし"?x.eff==="":!!x.eff&&x.eff.startsWith(f.eff))),
-  progress:()=>`作成 ${Object.keys(record.dish).length} / ${DISH.length}`},
+  progress:()=>{const l=subItems(DISH,x=>x.tool);return `作成 ${l.filter(x=>record.dish[x.id]).length} / ${l.length}`}},
 furniture:{en:"Furniture",ja:"家具",sub:"家具の手に入れ方と、作るのに使う材料が見られます。",ph:"名前・シリーズ・色で検索",
   items:FU,subcats:[["all","すべて"],["家具","家具"],["かざり","かざり"],["キッチン・家電","キッチン・家電"],["床・壁・窓","床・壁・窓"],["外","外"],["そのほか","そのほか"]],catOf:x=>x.grp,
   text:x=>x.name+x.type+(x.ser||"")+(x.col||[]).join("")+(x.src||[]).join(""),
@@ -267,7 +267,7 @@ furniture:{en:"Furniture",ja:"家具",sub:"家具の手に入れ方と、作る�
     ["手に入れ方",[["sc","グレンマート","グレンマート"],["sc","クリエイトカード","クリエイトカード"],["sc","自分で作る","自分で作る"],["sc","万象館","万象館"],["sc","住民","住民"],["sc","小島・漂流星","小島・漂流星"],["sc","そのほか","そのほか"]],"single"],
     ["シリーズ",[["ser","","シリーズの家具"]],"toggle"]],
   pass:(x,f)=>(!f.un||!record.furn[x.id])&&(!f.rec||x.rec)&&(!f.sc||(x.sc||[]).includes(f.sc))&&(!f.ser||x.ser),
-  progress:()=>`持ってる ${Object.keys(record.furn).length} / ${FU.length}`},
+  progress:()=>{const l=subItems(FU,x=>x.grp);return `持ってる ${l.filter(x=>record.furn[x.id]).length} / ${l.length}`}},
 materials:{en:"Others",ja:"その他",sub:"家具を作るのに使う素材など、ほかの図鑑に入らないものです。",ph:"素材の名前で検索",
   items:MA,subcats:[["all","すべて"],["木材","木材"],["鉱石","鉱石"],["浜で拾うもの","浜で拾うもの"],["花","花"],["作物","作物"],["生き物","生き物"],["草","草"],["そのほか","そのほか"]],catOf:x=>x.kind,
   text:x=>x.name+x.kind,
@@ -277,6 +277,7 @@ materials:{en:"Others",ja:"その他",sub:"家具を作るのに使う素材な�
 };
 const SEG=[["creatures","生物"],["plants","植物"],["dishes","料理"],["furniture","家具"],["materials","その他"]];
 let state={page:"creatures",subcat:"all",filters:{},shown:60};
+function subItems(items,catOf){return state.subcat==="all"?items:items.filter(x=>catOf(x)===state.subcat)}
 
 function thumb(img,cls=""){return `<div class="thumb ${cls}">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`:""}</div>`}
 function recBtn(kind,id,on,label,cls=""){return `<button type="button" class="rec ${cls} ${on?"on":""}" data-rec="${kind}" data-id="${id}" aria-pressed="${!!on}"><span class="mk">${on?"✓":""}</span><small>${label}</small></button>`}
