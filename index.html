@@ -213,6 +213,8 @@ try{
 }catch(e){}
 function save(){localStorage.setItem("petit_book_record2",JSON.stringify(record))}
 
+const FLOWER_COLORS=(()=>{const c={};PL.forEach(x=>(x.colors||[]).forEach(col=>c[col]=(c[col]||0)+1));
+  return Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b,"ja"));})();
 const PAGES={
 creatures:{en:"Creatures",ja:"生物図鑑",sub:"場所・時間・季節から探して、入手・大きさMAXを記録できます。",ph:"名前・場所で検索",
   items:CRE,subcats:[["all","すべて"],["fish","水生生物"],["bug","陸生生物"],["shore","沿岸生物"]],catOf:x=>x.cat,
@@ -233,8 +235,9 @@ plants:{en:"Plants",ja:"植物図鑑",sub:"色や品質がちがうものも、�
   items:PL,subcats:[["all","すべて"],["作物","作物"],["花","花"],["環境植物","環境植物"],["素材採集","素材採集"],["木の実","木の実"]],catOf:PCAT,
   text:x=>x.name+(x.colors||[]).join(""),
   sorts:[["no","図鑑順"],["name","名前順"]],sorter:{no:(a,b)=>a.id-b.id,name:(a,b)=>a.name.localeCompare(b.name,"ja")},
-  groups:[["記録",[["un","","入手まだ"]],"toggle"]],
-  pass:(x,f)=>!f.un||!record.plant[x.id],
+  groups:[["記録",[["un","","入手まだ"]],"toggle"],
+    ["花の色",FLOWER_COLORS.map(col=>["color",col,col]),"single"]],
+  pass:(x,f)=>(!f.un||!record.plant[x.id])&&(!f.color||(x.colors||[]).includes(f.color)),
   progress:()=>`入手 ${Object.keys(record.plant).length} / ${PL.length}`},
 dishes:{en:"Recipes",ja:"料理",sub:"料理の道具・材料・食べたときの効果から探せます。",ph:"料理名・材料で検索",
   items:DISH,subcats:[["all","すべて"],["鍋","鍋"],["オーブン","オーブン"],["ミキサー","ミキサー"],["その他","その他"]],catOf:x=>x.tool,
