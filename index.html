@@ -4,86 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>生物図鑑（身内用）</title>
+<title>ぷちぷら図鑑（身内用）</title>
 <style>
-:root{--bg:#eef8f1;--card:#fffdf4;--ink:#4a3f2a;--muted:#8a7d63;--accent:#2e9e7b;--accent2:#ffb84d;--line:#dfe8d8}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:linear-gradient(#cdeedd,#f7fbf0 240px);color:var(--ink)}
-header{max-width:1100px;margin:auto;padding:22px 16px 8px}h1{margin:0;font-size:28px}.sub{color:var(--muted);margin:6px 0 0;font-size:14px}
-main{max-width:1100px;margin:auto;padding:12px 16px 48px}
-.panel{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;box-shadow:0 4px 18px rgba(80,120,90,.08)}
-.tabs,.chips{display:flex;flex-wrap:wrap;gap:8px}
-button,select,input[type=search]{font:inherit}
-.tab,.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--ink)}
-.tab.on,.chip.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
-.chip.winter{border-color:#7db8d9}.chip.winter.on{background:#3a8fb7;border-color:#3a8fb7}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-input[type=search]{flex:1;min-width:200px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff}
-select{padding:9px;border:1px solid var(--line);border-radius:999px;background:#fff}
-label{font-size:14px}.count{font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-top:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;position:relative}
-.card.got{outline:2px solid var(--accent)}
-.card img{width:100%;height:92px;object-fit:contain;background:radial-gradient(ellipse at center,#eef3e4,#fffdf4 70%);border-radius:12px}
-.no{font-size:11px;color:var(--muted)}.name{font-weight:800;margin:4px 0 6px;line-height:1.3;min-height:2.6em}
-.meta{font-size:12px;color:var(--muted);line-height:1.55}.badge{display:inline-block;background:#e3f2fb;color:#256b8a;border-radius:999px;padding:1px 7px;font-size:11px;margin-top:3px}
-.btns{display:flex;gap:6px;margin-top:9px}.btns button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 0;cursor:pointer;font-size:13px}
-.btns button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}.btns button.max.on{background:var(--accent2);border-color:var(--accent2);color:#5a3b00}
-.more[hidden]{display:none}.more{display:block;margin:18px auto;padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
-.drop{border:2px dashed #a9cbb8;border-radius:14px;padding:16px;text-align:center;background:#fbfff9}
-.drop.drag{background:#e6f6ee}.small{font-size:13px;color:var(--muted);line-height:1.6}
-.primary{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:700}
-.primary:disabled{opacity:.45;cursor:default}.ghost{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer}
-#ocrResult{margin-top:12px}.ocrlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:10px 0}
-.ocrlist label{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:14px}
-progress{width:100%;height:14px}
-dialog{border:0;border-radius:18px;padding:0;max-width:min(440px,92vw);width:440px}dialog::backdrop{background:rgba(40,60,45,.45)}
-.detail{padding:20px}.detail img{width:100%;height:180px;object-fit:contain;background:#f4f7ea;border-radius:14px}
-.detail table{width:100%;border-collapse:collapse;font-size:14px}.detail th{text-align:left;color:var(--muted);padding:6px 8px 6px 0;white-space:nowrap}.detail td{padding:6px 0}
-footer{max-width:1100px;margin:auto;padding:0 16px 36px;color:var(--muted);font-size:12px;line-height:1.7}
-@media(max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}h1{font-size:23px}}
+:root{
+--bg:#0f1a45;--paper:#172a66;--paper2:rgba(255,255,255,.08);--ink:#fff6dc;--ink2:#c5cbe8;
+--line:rgba(255,255,255,.13);--acc:#9ad66a;--acc-ink:#10260a;--acc2:#8cc4ff;--acc2-ink:#08204a;
+--gold:#ffd84a;--gold-ink:#3a2a00;--star:#ffd84a;
+--sky-a:#0d1a4c;--sky-b:#1a3786;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;font-size:15px;line-height:1.7;font-weight:500;
+background:
+radial-gradient(1.5px 1.5px at 12% 8%,rgba(255,255,255,.8),transparent 100%),
+radial-gradient(1px 1px at 32% 22%,rgba(255,255,255,.6),transparent 100%),
+radial-gradient(1.5px 1.5px at 58% 6%,rgba(255,255,255,.7),transparent 100%),
+radial-gradient(1px 1px at 76% 18%,rgba(255,255,255,.55),transparent 100%),
+radial-gradient(1.5px 1.5px at 90% 30%,rgba(255,255,255,.7),transparent 100%),
+radial-gradient(1px 1px at 44% 40%,rgba(255,255,255,.45),transparent 100%),
+radial-gradient(1px 1px at 6% 52%,rgba(255,255,255,.45),transparent 100%),
+radial-gradient(1.5px 1.5px at 68% 60%,rgba(255,255,255,.5),transparent 100%),
+linear-gradient(180deg,var(--sky-a),var(--bg) 420px);
+background-attachment:fixed}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--acc2)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:100;background:rgba(13,26,76,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top-in{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.brand .planet{flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#cfeaff,#6db3f2 45%,#2c5aa6 78%);box-shadow:0 0 0 2px var(--ink),0 0 14px rgba(140,200,255,.55);position:relative}
+.brand .planet::after{content:"";position:absolute;left:-5px;right:-5px;top:16px;height:7px;border:2px solid rgba(255,216,74,.85);border-radius:50%;transform:rotate(-14deg)}
+.brand span{display:flex;flex-direction:column;line-height:1.15}
+.brand-ja{font-weight:900;font-size:19px;letter-spacing:.04em;white-space:nowrap;text-shadow:0 2px 0 rgba(10,30,90,.35)}
+.brand-en{font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--star);text-transform:uppercase}
+.private{flex:none;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:var(--ink2)}
+.ph{position:relative;padding:22px 0 30px;overflow:hidden;background:linear-gradient(180deg,var(--sky-a),var(--sky-b));border-radius:0 0 50% 50%/0 0 26px 26px}
+.ph::after{content:"";position:absolute;right:4%;top:16px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#e6f4ff,#7dbcf5 45%,#2f66b8 80%);filter:drop-shadow(0 0 22px rgba(140,200,255,.45));opacity:.9}
+.ph .wrap{position:relative;z-index:1}
+.ph-en{margin:0;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--star)}
+.ph-ja{font-weight:900;font-size:30px;line-height:1.3;letter-spacing:.04em;margin:4px 0 6px;text-shadow:0 2px 0 rgba(10,30,90,.4)}
+.ph-sub{margin:0;color:#cdd6f4;font-size:14px;max-width:calc(100% - 110px)}
+.seg{display:flex;gap:2px;margin-top:16px;overflow-x:auto;scrollbar-width:none;background:var(--paper);border:1.5px solid rgba(255,255,255,.1);border-radius:999px;padding:4px;width:max-content;max-width:100%}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:40px;padding:0 18px;font-weight:700;font-size:15px;color:var(--ink2);border-radius:999px}
+.seg button.on{background:var(--acc);color:var(--acc-ink)}
+.subcats{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.subcats::-webkit-scrollbar{display:none}
+.subcats button{flex:none;min-height:40px;padding:0 14px;font-weight:700;font-size:14px;color:var(--ink2);border:1.5px solid rgba(255,255,255,.1);border-radius:999px;background:var(--paper)}
+.subcats button.on{border-color:var(--acc2);background:var(--acc2);color:var(--acc2-ink)}
+.toolbar{position:sticky;top:60px;z-index:50;padding:10px 0 8px;background:rgba(15,26,69,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.search{display:flex;align-items:center;gap:8px;padding:0 16px;min-height:46px;background:var(--paper);border:1.5px solid rgba(255,255,255,.1);color:var(--ink2);border-radius:999px}
+.search:focus-within{border-color:var(--acc2)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px}
+.search input::placeholder{color:var(--ink2)}
+.fgroup{display:flex;align-items:center;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.fgroup::-webkit-scrollbar{display:none}
+.fgroup .flabel{flex:none;font-size:12px;font-weight:700;color:var(--ink2);min-width:52px}
+.fchip{flex:none;min-height:38px;padding:0 14px;font-size:14px;font-weight:700;border:1.5px solid rgba(255,255,255,.1);background:var(--paper);color:var(--ink2);border-radius:999px}
+.fchip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--ink2)}
+.listhead b{font-size:17px;color:var(--ink)}
+.sortsel{display:flex;align-items:center;gap:6px}
+.sortsel select{padding:7px 10px;border:1.5px solid rgba(255,255,255,.1);border-radius:999px;background:var(--paper);color:var(--ink2);font-weight:700;font-size:13px}
+.sortsel select.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+main{padding-bottom:20px}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:12px 0 0;padding:0;list-style:none}
+@media(min-width:700px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:10px 6px 10px 10px;background:var(--paper);border:1.5px solid rgba(255,255,255,.1);border-radius:14px;box-shadow:0 10px 26px -16px rgba(0,0,0,.8)}
+.card.cre{flex-wrap:wrap;padding:10px}
+.card.got{border-color:rgba(154,214,106,.55)}
+.hit{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.thumb{flex:none;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.25),transparent 30%),radial-gradient(circle,#2f5a3a,#20402e 72%)}
+.thumb.r-p{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.25),transparent 30%),radial-gradient(circle,#5a3c9e,#3b2878 72%)}
+.thumb.r-g{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.3),transparent 30%),radial-gradient(circle,#8a6c1c,#5c4612 72%)}
+.thumb img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.body{flex:1;min-width:0}
+.meta{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
+.no{font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:.04em}
+.name{font-size:17px;font-weight:700;line-height:1.4;margin:1px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none}
+.tags>span{font-size:13px;line-height:1.5;padding:1px 8px;background:var(--paper2);color:var(--ink2);border-radius:999px}
+.rar{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:0 8px;line-height:1.6;border-radius:999px}
+.rar.r-w{color:#c5cbe8;background:rgba(197,203,232,.13)}
+.rar.r-p{color:#d6b4ff;background:rgba(214,180,255,.13)}
+.rar.r-g{color:#ffd84a;background:rgba(255,216,74,.13)}
+.lim{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:0 8px;line-height:1.7;border-radius:999px;background:rgba(124,196,255,.18);color:#cfe6ff}
+.hp{font-size:12px;font-weight:700;color:var(--acc)}
+.recs{position:relative;z-index:2;display:flex;gap:4px;flex:none}
+.recs.row{flex-basis:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:2px}
+.rec{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--ink2)}
+.rec small{font-size:12.5px;font-weight:700;white-space:nowrap}
+.rec .mk{flex:none;width:22px;height:22px;display:grid;place-items:center;font-size:13px;font-weight:800;border-radius:50%;border:1.5px dashed currentColor;opacity:.6}
+.rec.on{color:#d4f5b8;border-color:#7fc552;background:linear-gradient(rgba(154,214,106,.26),rgba(154,214,106,.12))}
+.rec.on .mk{border-style:solid;opacity:1}
+.rec.gold.on{color:#ffe48a;border-color:#e8b92c;background:linear-gradient(rgba(255,216,74,.26),rgba(255,216,74,.1))}
+.recs:not(.row) .rec{flex-direction:column;width:60px;min-height:62px;padding:0;gap:3px;border:0;background:transparent}
+.recs:not(.row) .rec .mk{width:38px;height:38px;font-size:16px;border:2px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.05)}
+.recs:not(.row) .rec.on{color:var(--acc);background:transparent}
+.recs:not(.row) .rec.on .mk{border:2px solid transparent;background:radial-gradient(circle,rgba(154,214,106,.35),transparent 70%);opacity:1}
+.empty{grid-column:1/-1;text-align:center;padding:48px 0;color:var(--ink2)}
+.more{display:block;margin:18px auto;padding:10px 26px;border-radius:999px;border:1.5px solid rgba(255,255,255,.15);background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer}
+.more[hidden]{display:none}
+.panel{padding:16px;background:var(--paper);border:1.5px solid rgba(255,255,255,.1);border-radius:14px;margin-top:14px}
+.panel h2{margin:0 0 8px;font-size:17px}
+.small{font-size:13px;color:var(--ink2);line-height:1.7}
+.drop{border:2px dashed rgba(154,214,106,.5);border-radius:14px;padding:16px;text-align:center;background:rgba(255,255,255,.04)}
+.drop.drag{background:rgba(154,214,106,.15)}
+.primary{background:var(--acc);color:var(--acc-ink);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:700}
+.ghost{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.15);color:var(--ink);border-radius:999px;padding:9px 15px;cursor:pointer;font-weight:700}
+.ocrlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:10px 0}
+.ocrlist label{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:14px}
+dialog{border:1.5px solid rgba(255,255,255,.15);border-radius:18px;padding:0;max-width:min(460px,94vw);width:460px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(5,10,35,.65)}
+.detail{padding:20px;max-height:86vh;overflow:auto}
+.detail .d-hero{width:128px;height:128px;margin:0 auto;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.25),transparent 30%),radial-gradient(circle,#2f5a3a,#20402e 72%)}
+.detail .d-hero.r-p{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.25),transparent 30%),radial-gradient(circle,#5a3c9e,#3b2878 72%)}
+.detail .d-hero.r-g{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.3),transparent 30%),radial-gradient(circle,#8a6c1c,#5c4612 72%)}
+.detail .d-hero img{width:112px;height:112px;object-fit:contain}
+.d-no{text-align:center;color:var(--ink2);font-size:13px;font-weight:700;margin:12px 0 0}
+.d-name{text-align:center;margin:2px 0 10px;font-size:22px}
+.d-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.d-grid>div{background:var(--paper2);border-radius:10px;padding:8px 12px}
+.d-grid>div.w{grid-column:1/-1}
+.d-grid dt{font-size:12px;color:var(--ink2);font-weight:700}
+.d-grid dd{margin:0;font-weight:700}
+.d-h{font-size:15px;margin:16px 0 8px}
+.variants{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.variants li{text-align:center;font-size:12px;color:var(--ink2);width:72px}
+.variants img{width:64px;height:64px;object-fit:contain;margin:0 auto}
+.pref{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{font-size:13px;padding:2px 10px;background:var(--paper2);border-radius:999px;color:var(--ink)}
+footer{padding:8px 0 40px;color:var(--ink2);font-size:12px;line-height:1.8}
 </style>
 </head>
 <body>
-<header>
-<h1>生物図鑑</h1>
-<p class="sub">身内用・非公式。入手／MAXの記録はこのブラウザにだけ保存されます。</p>
-</header>
-<main>
-<section class="panel" aria-label="絞り込み">
-<div class="tabs" id="tabs">
-<button class="tab on" data-cat="all">すべて</button>
-<button class="tab" data-cat="fish">水生生物</button>
-<button class="tab" data-cat="bug">陸生生物</button>
-<button class="tab" data-cat="shore">沿岸生物</button>
-</div>
-<div class="row">
-<input type="search" id="q" placeholder="名前・場所で検索">
-<select id="sort" aria-label="並び替え">
-<option value="dex">図鑑順</option><option value="rarity">レア度順</option><option value="price">高く売れる順</option>
-</select>
-</div>
-<div class="row chips" id="seasonChips" aria-label="季節">
-<button class="chip on" data-season="">季節：すべて</button>
-<button class="chip" data-season="春">春（通年含む）</button>
-<button class="chip" data-season="夏">夏（通年含む）</button>
-<button class="chip" data-season="冬">冬（通年含む）</button>
-<button class="chip winter" data-season="winter-limited">冬限定（通年を除く）</button>
-<button class="chip winter" data-season="winter-only">冬のみ</button>
-</div>
-<div class="row">
-<label><input type="checkbox" id="notGot"> 入手まだ</label>
-<label><input type="checkbox" id="notMax"> MAXまだ</label>
-<label><input type="checkbox" id="eventOnly"> シーズン限定</label>
-<select id="timeSel" aria-label="時間帯"><option value="">時間帯：すべて</option><option>昼</option><option>夜</option><option>終日</option></select>
-<select id="weatherSel" aria-label="天気"><option value="">天気：すべて</option><option>雨</option><option>雪</option></select>
-<span class="count" id="count"></span><span class="small" id="progressText"></span>
-</div>
-</section>
+<header class="top"><div class="wrap top-in">
+<div class="brand"><div class="planet" aria-hidden="true"></div><span><span class="brand-ja">ぷちぷら図鑑</span><span class="brand-en">Petitpla Dex</span></span></div>
+<span class="private">身内用</span>
+</div></header>
 
-<section class="panel" aria-label="スクリーンショット読み込み">
-<h2 style="margin:0 0 8px;font-size:18px">スクリーンショットから入手チェック</h2>
+<section class="ph"><div class="wrap">
+<p class="ph-en" id="phEn">Creatures</p>
+<h1 class="ph-ja" id="phJa">生物図鑑</h1>
+<p class="ph-sub" id="phSub"></p>
+<nav class="seg" id="seg" aria-label="図鑑の種類"></nav>
+<div class="subcats" id="subcats" aria-label="分類"></div>
+</div></section>
+
+<div class="toolbar"><div class="wrap">
+<label class="search"><span aria-hidden="true">🔍</span><input type="search" id="q" placeholder="名前・場所で検索"></label>
+<div id="filters"></div>
+<div class="listhead"><span><b id="count"></b> 件　<span id="progressText"></span></span>
+<label class="sortsel">並び替え <select id="sort" aria-label="並び替え"></select></label></div>
+</div></div>
+
+<main class="wrap">
+<section class="panel" id="ocrPanel" aria-label="スクリーンショット読み込み">
+<h2>スクリーンショットから入手チェック</h2>
 <div class="drop" id="drop">
-<p style="margin:4px 0">図鑑のスクリーンショットをここにドロップ、または貼り付け（Ctrl+V）</p>
+<p style="margin:4px 0">生物図鑑のスクリーンショットをここにドロップ、または貼り付け（Ctrl+V）</p>
 <p class="small">名前が表示されているもの＝入手済みとして読み取ります。「???」は無視します。複数枚まとめて選べます。画像は外部に送られず、このブラウザの中で読み取ります。</p>
 <input type="file" id="files" accept="image/*" multiple>
 </div>
@@ -91,226 +171,409 @@ footer{max-width:1100px;margin:auto;padding:0 16px 36px;color:var(--muted);font-
 <div id="ocrResult"></div>
 </section>
 
-<div class="grid" id="grid"></div>
+<ul class="list" id="list"></ul>
 <button class="more" id="more" hidden>もっと見る</button>
 
 <section class="panel">
-<h2 style="margin:0 0 8px;font-size:18px">記録とバックアップ</h2>
+<h2>記録とバックアップ</h2>
 <p class="small">記録はこのブラウザにだけ保存されます。別の端末へ移すときは書き出してください。読み込むと現在の記録は置き換わります。</p>
 <button class="ghost" id="exportBtn">記録を書き出す</button>
 <label class="ghost" style="display:inline-block;cursor:pointer">記録を読み込む<input type="file" id="importFile" accept="application/json" hidden></label>
 </section>
 </main>
-<footer>
+
+<footer><div class="wrap">
 このサイトは『プチプラネット』のファンが作った非公式の身内用ページです。ゲームの運営会社とは関係ありません。内容は変わることがあります。売値は仮の数字を含む場合があります。<br>
-参考：<a href="https://ram1x7.github.io/petitplalist/zukan/creatures/">ぷちぷら図鑑・生物図鑑</a>／画像・名前等の権利は HoYoverse / ©COGNOSPHERE に帰属します。
-</footer>
+参考：<a href="https://ram1x7.github.io/petitplalist/zukan/creatures/">ぷちぷら図鑑</a>／画像・名前等の権利は HoYoverse / ©COGNOSPHERE に帰属します。
+</div></footer>
+
 <dialog id="detail"><div class="detail" id="detailBody"></div></dialog>
 <script src="data.js"></script>
 <script>
-const CAT={fish:"水生生物",bug:"陸生生物",shore:"沿岸生物"};
-const RARITY={"金":0,"紫":1,"白":2};
-const IMG_BASE="https://ram1x7.github.io/petitplalist/assets/img/creature/";
-let state={cat:"all",season:"",shown:60};
-let record={};
-try{record=JSON.parse(localStorage.getItem("petit_book_record")||"{}")}catch(e){record={}}
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem("petit_book_record",JSON.stringify(record))}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function seasonText(c){return c.season.join("・")}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CRE=DATA.creatures,PL=DATA.plants,DISH=DATA.dishes,FU=DATA.furniture,MA=DATA.materials;
+const CATN={fish:"水生生物",bug:"陸生生物",shore:"沿岸生物"};
+const RARITY_O={"金":3,"紫":2,"白":1};
+const rarCls=r=>r==="金"?"r-g":r==="紫"?"r-p":"r-w";
+const PCAT=x=>x.nodex?"木の実":x.cat==="花"?"花":x.cat==="樹木・環境"?"環境植物":x.cat==="素材採集"?"素材採集":"作物";
+const FUby={};FU.forEach(x=>FUby[x.id]=x);
+const MAby={};MA.forEach(x=>MAby[x.id]=x);
+const PLby={};PL.forEach(x=>PLby[x.id]=x);
+
+/* 記録（旧形式からの引き継ぎあり） */
+let record={cre:{},cmax:{},plant:{},dish:{},furn:{}};
+try{
+  const v2=JSON.parse(localStorage.getItem("petit_book_record2")||"null");
+  if(v2)record=Object.assign(record,v2);
+  else{
+    const old=JSON.parse(localStorage.getItem("petit_book_record")||"{}");
+    for(const[id,r]of Object.entries(old)){if(r.got)record.cre[id]=1;if(r.max)record.cmax[id]=1;}
+  }
+}catch(e){}
+function save(){localStorage.setItem("petit_book_record2",JSON.stringify(record))}
+
+const PAGES={
+creatures:{en:"Creatures",ja:"生物図鑑",sub:"場所・時間・季節から探して、入手・大きさMAXを記録できます。",ph:"名前・場所で検索",
+  items:CRE,subcats:[["all","すべて"],["fish","水生生物"],["bug","陸生生物"],["shore","沿岸生物"]],catOf:x=>x.cat,
+  text:x=>x.name+x.place+x.area,
+  sorts:[["no","図鑑順"],["rar","レア度順"],["price","高く売れる順"]],
+  sorter:{no:(a,b)=>a.id-b.id,rar:(a,b)=>RARITY_O[b.rarity]-RARITY_O[a.rarity]||a.id-b.id,price:(a,b)=>(b.price.at(-1)||0)-(a.price.at(-1)||0)||a.id-b.id},
+  groups:[
+    ["記録",[["un","","入手まだ"],["nomax","","MAXまだ"]],"toggle"],
+    ["季節",[["season","春","春（通年を除く）"],["season","夏","夏（通年を除く）"],["season","冬","冬（通年を除く）"]],"single"],
+    ["イベント",[["lim","","シーズン限定"]],"toggle"],
+    ["時間帯",[["time","昼","昼"],["time","夜","夜"]],"single"],
+    ["天気",[["weather","雨","雨"],["weather","雪","雪"]],"single"]],
+  pass:(x,f)=>(!f.un||!record.cre[x.id])&&(!f.nomax||!record.cmax[x.id])&&(!f.lim||x.limited)
+    &&(!f.season||(x.season.includes(f.season)&&!x.season.includes("通年")))
+    &&(!f.time||x.time===f.time||x.time==="終日")&&(!f.weather||x.weather===f.weather),
+  progress:()=>`入手 ${Object.keys(record.cre).length} / ${CRE.length}・MAX ${Object.keys(record.cmax).length}`},
+plants:{en:"Plants",ja:"植物図鑑",sub:"色や品質がちがうものも、同じ種類ごとにまとめています。",ph:"名前・色で検索",
+  items:PL,subcats:[["all","すべて"],["作物","作物"],["花","花"],["環境植物","環境植物"],["素材採集","素材採集"],["木の実","木の実"]],catOf:PCAT,
+  text:x=>x.name+(x.colors||[]).join(""),
+  sorts:[["no","図鑑順"],["name","名前順"]],sorter:{no:(a,b)=>a.id-b.id,name:(a,b)=>a.name.localeCompare(b.name,"ja")},
+  groups:[["記録",[["un","","入手まだ"]],"toggle"]],
+  pass:(x,f)=>!f.un||!record.plant[x.id],
+  progress:()=>`入手 ${Object.keys(record.plant).length} / ${PL.length}`},
+dishes:{en:"Recipes",ja:"料理",sub:"料理の道具・材料・食べたときの効果から探せます。",ph:"料理名・材料で検索",
+  items:DISH,subcats:[["all","すべて"],["鍋","鍋"],["オーブン","オーブン"],["ミキサー","ミキサー"],["その他","その他"]],catOf:x=>x.tool,
+  text:x=>x.name+x.ing.map(g=>g.n).join(""),
+  sorts:[["no","番号順"],["hp","体力の回復が多い順"]],sorter:{no:(a,b)=>a.id-b.id,hp:(a,b)=>(b.hp??-1)-(a.hp??-1)||a.id-b.id},
+  groups:[
+    ["記録",[["un","","未作成"]],"toggle"],
+    ["材料",[["ing","魚","魚"],["ing","果","果物"],["ing","野菜","野菜"],["ing","米","米"]],"single"],
+    ["品質",[["q","","品質の決まりあり"]],"toggle"],
+    ["効果",[["eff","全力採集","全力採集"],["eff","全力撒き","全力撒き"],["eff","高速耕し","高速耕し"],["eff","釣りパワー","釣りパワー"],["eff","忍び足","忍び足"],["eff","ハッピーシェア","ハッピーシェア"],["eff","なし","効果なし"]],"single"]],
+  pass:(x,f)=>(!f.un||!record.dish[x.id])&&(!f.ing||x.ing.some(g=>g.n.includes(f.ing)))
+    &&(!f.q||x.ing.some(g=>g.q))&&(!f.eff||(f.eff==="なし"?x.eff==="":!!x.eff&&x.eff.startsWith(f.eff))),
+  progress:()=>`作成 ${Object.keys(record.dish).length} / ${DISH.length}`},
+furniture:{en:"Furniture",ja:"家具",sub:"家具の手に入れ方と、作るのに使う材料が見られます。",ph:"名前・シリーズ・色で検索",
+  items:FU,subcats:[["all","すべて"],["家具","家具"],["かざり","かざり"],["キッチン・家電","キッチン・家電"],["床・壁・窓","床・壁・窓"],["外","外"],["そのほか","そのほか"]],catOf:x=>x.grp,
+  text:x=>x.name+x.type+(x.ser||"")+(x.col||[]).join("")+(x.src||[]).join(""),
+  sorts:[["type","種類の順"],["name","名前順"],["price","高く売れる順"]],
+  sorter:{type:(a,b)=>a.id.localeCompare(b.id),name:(a,b)=>a.name.localeCompare(b.name,"ja"),price:(a,b)=>(b.price??-1)-(a.price??-1)},
+  groups:[
+    ["記録",[["un","","持ってない"]],"toggle"],
+    ["作れる",[["rec","","自分で作れる"]],"toggle"],
+    ["手に入れ方",[["sc","グレンマート","グレンマート"],["sc","クリエイトカード","クリエイトカード"],["sc","自分で作る","自分で作る"],["sc","万象館","万象館"],["sc","住民","住民"],["sc","小島・漂流星","小島・漂流星"],["sc","そのほか","そのほか"]],"single"],
+    ["シリーズ",[["ser","","シリーズの家具"]],"toggle"]],
+  pass:(x,f)=>(!f.un||!record.furn[x.id])&&(!f.rec||x.rec)&&(!f.sc||(x.sc||[]).includes(f.sc))&&(!f.ser||x.ser),
+  progress:()=>`持ってる ${Object.keys(record.furn).length} / ${FU.length}`},
+materials:{en:"Others",ja:"その他",sub:"家具を作るのに使う素材など、ほかの図鑑に入らないものです。",ph:"素材の名前で検索",
+  items:MA,subcats:[["all","すべて"],["木材","木材"],["鉱石","鉱石"],["浜で拾うもの","浜で拾うもの"],["花","花"],["作物","作物"],["生き物","生き物"],["草","草"],["そのほか","そのほか"]],catOf:x=>x.kind,
+  text:x=>x.name+x.kind,
+  sorts:[["use","使う家具が多い順"],["name","名前順"]],
+  sorter:{use:(a,b)=>(b.uses||[]).length-(a.uses||[]).length,name:(a,b)=>a.name.localeCompare(b.name,"ja")},
+  groups:[],pass:()=>true,progress:()=>""}
+};
+const SEG=[["creatures","生物"],["plants","植物"],["dishes","料理"],["furniture","家具"],["materials","その他"]];
+let state={page:"creatures",subcat:"all",filters:{},shown:60};
+
+function thumb(img,cls=""){return `<div class="thumb ${cls}">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`:""}</div>`}
+function recBtn(kind,id,on,label,cls=""){return `<button type="button" class="rec ${cls} ${on?"on":""}" data-rec="${kind}" data-id="${id}" aria-pressed="${!!on}"><span class="mk">${on?"✓":""}</span><small>${label}</small></button>`}
+
+function card(x){
+  const p=state.page;
+  if(p==="creatures"){
+    const g=record.cre[x.id],m=record.cmax[x.id];
+    const tags=[x.place,x.time,x.season.join("・"),x.weather!=="指定なし"?x.weather:null].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join("");
+    return `<li class="card cre ${g?"got":""}"><button type="button" class="hit" data-open="${x.id}" aria-label="${esc(x.name)}の詳細を見る"></button>
+    ${thumb(x.img,rarCls(x.rarity))}
+    <div class="body"><div class="meta"><span class="no">${CATN[x.cat]} No.${String(x.no).padStart(3,"0")}</span><span class="rar ${rarCls(x.rarity)}">${esc(x.rarity)}</span>${x.limited?'<span class="lim">雪見シーズン限定</span>':""}</div>
+    <h2 class="name">${esc(x.name)}</h2><p class="tags">${tags}</p></div>
+    <div class="recs row">${recBtn("cre",x.id,g,"入手")}${recBtn("cmax",x.id,m,"MAX","gold")}</div></li>`;
+  }
+  if(p==="plants"){
+    const g=record.plant[x.id];
+    const sub=x.colorImgs.length?`${x.colorImgs.length}色`:x.forms.length?`品質${x.forms.length+1}段階`:esc(x.how||"手に入れ方はしらべ中");
+    const tags=`<span>${sub}</span>`+(x.grow?`<span>成長 ${x.grow.h>=24&&x.grow.h%24===0?x.grow.h/24+"日":x.grow.h+"時間"}</span>`:"");
+    return `<li class="card ${g?"got":""}"><button type="button" class="hit" data-open="${x.id}"></button>
+    ${thumb(x.img,x.rar.length?rarCls(x.rar.at(-1)):"")}
+    <div class="body"><div class="meta"><span class="no">${PCAT(x)}</span></div><h2 class="name">${esc(x.name)}</h2><p class="tags">${tags}</p></div>
+    <div class="recs">${recBtn("plant",x.id,g,"入手")}</div></li>`;
+  }
+  if(p==="dishes"){
+    const g=record.dish[x.id];
+    const tags=x.ing.length?x.ing.map(i=>`<span>${esc(i.n)}${i.q?"（"+esc(i.q)+"以上）":""}</span>`).join(""):"<span>材料はしらべ中</span>";
+    return `<li class="card ${g?"got":""}"><button type="button" class="hit" data-open="${x.id}"></button>
+    ${thumb(x.img)}
+    <div class="body"><div class="meta"><span class="no">${esc(x.tool)}</span>${x.hp!=null?`<span class="hp">体力 +${x.hp}</span>`:""}${x.eff?`<span class="hp">${esc(x.eff)}</span>`:""}</div>
+    <h2 class="name">${esc(x.name)}</h2><p class="tags">${tags}</p></div>
+    <div class="recs">${recBtn("dish",x.id,g,"作成")}</div></li>`;
+  }
+  if(p==="furniture"){
+    const g=record.furn[x.id];
+    const tags=[x.rec?"作れる":null,x.price!=null?`売ると ${x.price}`:null,x.src?x.src[0]:null].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join("");
+    return `<li class="card ${g?"got":""}"><button type="button" class="hit" data-open="${x.id}"></button>
+    ${thumb(x.img)}
+    <div class="body"><div class="meta"><span class="no">${esc(x.type)}</span>${x.ser?`<span class="hp">${esc(x.ser)}</span>`:""}</div>
+    <h2 class="name">${esc(x.name)}</h2><p class="tags">${tags}</p></div>
+    <div class="recs">${recBtn("furn",x.id,g,"持ってる")}</div></li>`;
+  }
+  const u=x.uses||[];
+  return `<li class="card"><button type="button" class="hit" data-open="${x.id}"></button>
+  ${thumb(x.img)}
+  <div class="body"><div class="meta"><span class="no">${esc(x.kind)}</span></div><h2 class="name">${esc(x.name)}</h2>
+  <p class="tags"><span>${u.length?`家具 ${u.length}こに使う`:"家具には使わない"}</span></p></div></li>`;
+}
+
 function filtered(){
-const q=$("q").value.trim();
-let list=CREATURES.filter(c=>{
-if(state.cat!=="all"&&c.cat!==state.cat)return false;
-if(q&&!(c.name.includes(q)||c.place.includes(q)||c.area.includes(q)))return false;
-const s=state.season;
-if(s==="winter-limited"&&!(c.season.includes("冬")&&!c.season.includes("通年")))return false;
-else if(s==="winter-only"&&!(c.season.length===1&&c.season[0]==="冬"))return false;
-else if(s&&s!=="winter-limited"&&s!=="winter-only"&&!(c.season.includes(s)||c.season.includes("通年")))return false;
-if($("notGot").checked&&record[c.id]?.got)return false;
-if($("notMax").checked&&record[c.id]?.max)return false;
-if($("eventOnly").checked&&!c.limited)return false;
-if($("timeSel").value&&c.time!==$("timeSel").value)return false;
-if($("weatherSel").value&&c.weather!==$("weatherSel").value)return false;
-return true;
-});
-const sort=$("sort").value;
-if(sort==="rarity")list=[...list].sort((a,b)=>(RARITY[a.rarity]-RARITY[b.rarity])||a.id-b.id);
-if(sort==="price")list=[...list].sort((a,b)=>(Math.max(0,...(b.price||[]))-Math.max(0,...(a.price||[])))||a.id-b.id);
-return list;
+  const pg=PAGES[state.page],q=$("q").value.trim();
+  let list=pg.items.filter(x=>(state.subcat==="all"||pg.catOf(x)===state.subcat)&&(!q||pg.text(x).includes(q))&&pg.pass(x,state.filters));
+  const s=$("sort").value;
+  if(pg.sorter[s])list=[...list].sort(pg.sorter[s]);
+  return list;
 }
 function render(){
-const list=filtered();
-$("count").textContent=list.length+"件";
-const got=CREATURES.filter(c=>record[c.id]?.got).length;
-$("progressText").textContent="入手 "+got+" / "+CREATURES.length;
-$("grid").innerHTML=list.slice(0,state.shown).map(c=>{
-const r=record[c.id]||{};
-return `<article class="card ${r.got?"got":""}" data-id="${c.id}">
-<img loading="lazy" src="${IMG_BASE}${c.id}.webp" alt="" onerror="this.style.visibility='hidden'">
-<div class="no">${CAT[c.cat]} No.${String(c.no).padStart(3,"0")}</div>
-<div class="name">${esc(c.name)}</div>
-<div class="meta">${esc(c.place)}／${esc(c.time)}／${esc(seasonText(c))}${c.weather!=="指定なし"?"／"+esc(c.weather):""}</div>
-${c.limited?'<span class="badge">雪見シーズン限定</span>':""}
-<div class="btns">
-<button data-act="got" class="${r.got?"on":""}">入手</button>
-<button data-act="max" class="max ${r.max?"on":""}">MAX</button>
-</div></article>`;
-}).join("");
-$("more").hidden=list.length<=state.shown;
-$("more").textContent="もっと見る（あと"+(list.length-state.shown)+"件）";
+  const pg=PAGES[state.page],list=filtered();
+  $("count").textContent=list.length.toLocaleString();
+  $("progressText").textContent=pg.progress();
+  $("list").innerHTML=list.length?list.slice(0,state.shown).map(card).join(""):'<li class="empty">条件に合うものがありません</li>';
+  $("more").hidden=list.length<=state.shown;
+  $("more").textContent=`もっと見る（あと${list.length-state.shown}件）`;
+  $("sort").classList.toggle("on",$("sort").value!==pg.sorts[0][0]);
 }
 function reset(){state.shown=60;render()}
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;state.cat=b.dataset.cat;document.querySelectorAll("#tabs.tab").forEach(x=>x.classList.toggle("on",x===b));reset()});
-$("seasonChips").addEventListener("click",e=>{const b=e.target.closest("[data-season]");if(!b)return;state.season=b.dataset.season;document.querySelectorAll("#seasonChips.chip").forEach(x=>x.classList.toggle("on",x===b));reset()});
-["q","sort","notGot","notMax","eventOnly","timeSel","weatherSel"].forEach(id=>$(id).addEventListener("input",reset));
-$("more").addEventListener("click",()=>{state.shown+=60;render()});
-$("grid").addEventListener("click",e=>{
-const card=e.target.closest(".card");if(!card)return;
-const id=card.dataset.id,c=CREATURES.find(x=>String(x.id)===id);
-const btn=e.target.closest("[data-act]");
-if(btn){
-record[id]=record[id]||{};
-if(btn.dataset.act==="got"){record[id].got=!record[id].got;if(!record[id].got)record[id].max=false}
-else{record[id].max=!record[id].max;if(record[id].max)record[id].got=true}
-save();render();return;
+
+function buildPage(){
+  const pg=PAGES[state.page];
+  $("phEn").textContent=pg.en;$("phJa").textContent=pg.ja;$("phSub").textContent=pg.sub;
+  $("q").placeholder=pg.ph;$("q").value="";
+  $("seg").innerHTML=SEG.map(([k,l])=>`<button type="button" data-page="${k}" class="${k===state.page?"on":""}" aria-pressed="${k===state.page}">${l}</button>`).join("");
+  $("subcats").innerHTML=pg.subcats.map(([k,l])=>`<button type="button" data-subcat="${esc(k)}" class="${k===state.subcat?"on":""}" aria-pressed="${k===state.subcat}">${esc(l)}</button>`).join("");
+  $("filters").innerHTML=pg.groups.map(([label,chips,mode])=>
+    `<div class="fgroup"><span class="flabel">${esc(label)}</span>${chips.map(([key,val,l])=>{
+      const on=mode==="single"?state.filters[key]===val:!!state.filters[key];
+      return `<button type="button" class="fchip ${on?"on":""}" data-fkey="${key}" data-fval="${esc(val)}" data-fmode="${mode}" aria-pressed="${on}">${esc(l)}</button>`;
+    }).join("")}</div>`).join("");
+  $("sort").innerHTML=pg.sorts.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join("");
+  $("ocrPanel").style.display=state.page==="creatures"?"":"none";
+  reset();
 }
-const prices=(c.price||[]).map((p,i)=>"ランク"+(i+1)+"："+p).join("／")||"しらべ中";
-$("detailBody").innerHTML=`<img src="${IMG_BASE}${c.id}.webp" alt="" onerror="this.style.visibility='hidden'">
-<div class="no">${CAT[c.cat]} No.${String(c.no).padStart(3,"0")}</div><h2 style="margin:4px 0 10px">${esc(c.name)}</h2>
-<table>
-<tr><th>生息環境</th><td>${esc(c.place)}</td></tr>
-<tr><th>時間帯</th><td>${esc(c.time)}</td></tr>
-<tr><th>季節</th><td>${esc(seasonText(c))}${c.limited?"（雪見シーズン限定）":""}</td></tr>
-<tr><th>天気</th><td>${esc(c.weather)}</td></tr>
-<tr><th>地域</th><td>${esc(c.area)}</td></tr>
-<tr><th>サイズ</th><td>${esc(c.size||"")}</td></tr>
-<tr><th>売値</th><td>${esc(prices)}</td></tr>
-</table>
-<p class="small">※ 売値は仮の数字を含む場合があります。</p>
-<button class="ghost" onclick="document.getElementById('detail').close()">閉じる</button>`;
-$("detail").showModal();
+$("seg").addEventListener("click",e=>{
+  const b=e.target.closest("[data-page]");if(!b||b.dataset.page===state.page)return;
+  state={page:b.dataset.page,subcat:"all",filters:{},shown:60};buildPage();
 });
-$("exportBtn").addEventListener("click",()=>{
-const blob=new Blob([JSON.stringify(record,null,2)],{type:"application/json"});
-const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="petit_book_record.json";a.click();URL.revokeObjectURL(a.href);
+$("subcats").addEventListener("click",e=>{
+  const b=e.target.closest("[data-subcat]");if(!b)return;
+  state.subcat=b.dataset.subcat;buildPageKeep();
 });
-$("importFile").addEventListener("change",async e=>{
-const f=e.target.files[0];if(!f)return;
-try{record=JSON.parse(await f.text());save();render();alert("読み込みました")}catch(err){alert("読み込めませんでした")}
+function buildPageKeep(){
+  const pg=PAGES[state.page];
+  document.querySelectorAll("#subcats button").forEach(x=>{const on=x.dataset.subcat===state.subcat;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+  reset();
+}
+$("filters").addEventListener("click",e=>{
+  const b=e.target.closest("[data-fkey]");if(!b)return;
+  const{ fkey:key,fval:val,fmode:mode }=b.dataset;
+  if(mode==="single"){if(state.filters[key]===val)delete state.filters[key];else state.filters[key]=val;}
+  else{if(state.filters[key])delete state.filters[key];else state.filters[key]=true;}
+  document.querySelectorAll("#filters .fchip").forEach(x=>{
+    const on=x.dataset.fmode==="single"?state.filters[x.dataset.fkey]===x.dataset.fval:!!state.filters[x.dataset.fkey];
+    x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);
+  });
+  reset();
+});
+$("q").addEventListener("input",reset);
+$("sort").addEventListener("change",reset);
+$("more").addEventListener("click",()=>{state.shown+=60;render()});
+
+$("list").addEventListener("click",e=>{
+  const rec=e.target.closest("[data-rec]");
+  if(rec){
+    const kind=rec.dataset.rec,id=rec.dataset.id;
+    if(record[kind][id])delete record[kind][id];else record[kind][id]=1;
+    if(kind==="cmax"&&record.cmax[id])record.cre[id]=1;
+    if(kind==="cre"&&!record.cre[id])delete record.cmax[id];
+    save();render();return;
+  }
+  const hit=e.target.closest("[data-open]");if(!hit)return;
+  const pg=PAGES[state.page];
+  const x=pg.items.find(y=>String(y.id)===hit.dataset.open);
+  if(x)showDetail(x);
 });
 
-/* ---- スクリーンショットOCR ---- */
+/* 詳細 */
+function grid(rows){return `<dl class="d-grid">${rows.filter(Boolean).map(([k,v,w])=>`<div class="${w?"w":""}"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`}
+function showDetail(x){
+  const p=state.page;let html="";
+  if(p==="creatures"){
+    const prices=[0,1,2].map(i=>x.price[i]!=null?`ランク${i+1}：${x.price[i]}`:`ランク${i+1}：しらべ中`).join("／");
+    html=`<div class="d-hero ${rarCls(x.rarity)}">${x.img?`<img src="${esc(x.img)}" alt="">`:""}</div>
+    <p class="d-no">${CATN[x.cat]} ・ No.${String(x.no).padStart(3,"0")}</p><h2 class="d-name">${esc(x.name)}</h2>
+    <div style="text-align:center"><span class="rar ${rarCls(x.rarity)}">${esc(x.rarity)}</span>${x.limited?' <span class="lim">雪見シーズン限定</span>':""}</div>
+    ${grid([["生息環境",esc(x.place)],["時間帯",esc(x.time)],["季節",esc(x.season.join("・"))],["天気",esc(x.weather)],["地域",esc(x.area)],["サイズ",esc(x.size||"しらべ中")],["売値（ランク別）",esc(prices),1]])}
+    <p class="small">※ 売値は仮の数字を含む場合があります。</p>`;
+  }else if(p==="plants"){
+    html=`<div class="d-hero ${x.rar.length?rarCls(x.rar.at(-1)):""}">${x.img?`<img src="${esc(x.img)}" alt="">`:""}</div>
+    <p class="d-no">植物 ・ ${PCAT(x)}</p><h2 class="d-name">${esc(x.name)}</h2>
+    ${grid([["入手方法",esc(x.how||"しらべ中"),1],
+      x.gal?["もとの星",esc(x.gal)]:null,
+      x.days?["育つまでの日数",x.days+"日"]:null,
+      x.eat?["食べたとき",esc(x.eat),1]:null,
+      x.grow?["育つまでの時間",x.grow.h>=24&&x.grow.h%24===0?x.grow.h/24+"日":x.grow.h+"時間"]:null,
+      x.grow?["種の値段",x.grow.seed]:null,
+      x.grow?["売値の目安",x.grow.price]:null,
+      x.tree&&PLby[x.tree]?["この実がなる木",esc(PLby[x.tree].name)]:null,
+      x.fruit&&PLby[x.fruit]?["木になる実",esc(PLby[x.fruit].name)]:null])}
+    ${x.forms.length?`<h3 class="d-h">品質のちがい</h3><ul class="variants"><li>${x.img?`<img src="${esc(x.img)}" alt="">`:""}<span>${esc(x.name)}</span></li>${x.forms.map(f=>`<li><img src="${esc(f.img)}" alt=""><span>${esc(f.label)}</span></li>`).join("")}</ul>`:""}
+    ${x.colorImgs.length?`<h3 class="d-h">色（${x.colorImgs.length}色）</h3><ul class="variants">${x.colorImgs.map(c=>`<li><img src="${esc(c.img)}" alt=""><span>${esc(c.label)}</span></li>`).join("")}</ul>`:""}
+    ${x.crop?`<h3 class="d-h">形ごとの売値</h3>${grid(x.crop.sell.map(([l,pr])=>[l,pr]))}`:""}
+    ${x.breed?`<h3 class="d-h">かけあわせ（交配）</h3><div class="pref">${x.breed.map(([a,b,c])=>`<span class="ptag">${esc(a)}＋${esc(b)}→${esc(c)}</span>`).join("")}</div>`:""}`;
+  }else if(p==="dishes"){
+    html=`<div class="d-hero">${x.img?`<img src="${esc(x.img)}" alt="">`:""}</div>
+    <p class="d-no">料理 ・ ${esc(x.tool)}</p><h2 class="d-name">${esc(x.name)}</h2>
+    ${grid([["体力の回復",x.hp!=null?"+"+x.hp:"しらべ中"],["料理の種類",esc(x.kind||"しらべ中")],
+      ["覚えられるレベル",x.lv?`料理レベル ${x.lv} から`:"しらべ中"],
+      ["食べたときの効果",esc(x.eff||"なし")]])}
+    <h3 class="d-h">材料（${x.ing.length}枠）</h3>
+    <div class="pref">${x.ing.length?x.ing.map(i=>`<span class="ptag">${esc(i.n)}${i.q?"（"+esc(i.q)+"以上）":""}</span>`).join(""):'<span class="small">しらべ中</span>'}</div>`;
+  }else if(p==="furniture"){
+    const recs=x.rec?x.rec.map(([m,q])=>`<span class="ptag">${esc(MAby[m]?.name||m)} ×${q??"?"}</span>`).join(""):"";
+    html=`<div class="d-hero">${x.img?`<img src="${esc(x.img)}" alt="">`:""}</div>
+    <p class="d-no">家具 ・ ${esc(x.type)}</p><h2 class="d-name">${esc(x.name)}</h2>
+    ${grid([["シリーズ",esc(x.ser||"なし")],["大きさ",esc(x.size||"しらべ中")],
+      ["売ったときの値段",x.price??"しらべ中"],["色",esc((x.col||[]).join("・")||"しらべ中")],
+      ["素材",esc((x.mat||[]).join("・")||"しらべ中"),1]])}
+    <h3 class="d-h">手に入れ方</h3><div class="pref">${x.src?x.src.map(s=>`<span class="ptag">${esc(s)}</span>`).join(""):'<span class="small">しらべ中</span>'}</div>
+    ${x.rec?`<h3 class="d-h">作るのに使う材料</h3><div class="pref">${recs}</div>`:""}`;
+  }else{
+    const u=x.uses||[];
+    html=`<div class="d-hero">${x.img?`<img src="${esc(x.img)}" alt="">`:""}</div>
+    <p class="d-no">素材 ・ ${esc(x.kind)}</p><h2 class="d-name">${esc(x.name)}</h2>
+    ${x.how?grid([["入手方法",esc(x.how),1]]):""}
+    <h3 class="d-h">この素材を使う家具（${u.length}こ）</h3>
+    <div class="pref">${u.length?u.map(([f,q])=>`<span class="ptag">${esc(FUby[f]?.name||f)} ×${q??"?"}</span>`).join(""):'<span class="small">しらべ中</span>'}</div>`;
+  }
+  $("detailBody").innerHTML=html+'<p style="text-align:center;margin:16px 0 0"><button class="ghost" onclick="document.getElementById(\'detail\').close()">閉じる</button></p>';
+  $("detail").showModal();
+}
+
+/* バックアップ */
+$("exportBtn").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(record,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="petit_book_record.json";a.click();URL.revokeObjectURL(a.href);
+});
+$("importFile").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const v=JSON.parse(await f.text());
+    if(v.cre||v.plant||v.dish||v.furn)record=Object.assign({cre:{},cmax:{},plant:{},dish:{},furn:{}},v);
+    else{record={cre:{},cmax:{},plant:{},dish:{},furn:{}};for(const[id,r]of Object.entries(v)){if(r.got)record.cre[id]=1;if(r.max)record.cmax[id]=1;}}
+    save();render();alert("読み込みました");
+  }catch(err){alert("読み込めませんでした")}
+});
+
+/* ---- スクリーンショットOCR（生物） ---- */
 let tesseractLoading=null;
 function loadTesseract(){
-if(window.Tesseract)return Promise.resolve();
-if(!tesseractLoading)tesseractLoading=new Promise((res,rej)=>{
-const urls=["https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js","https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"];
-const tryLoad=i=>{if(i>=urls.length){rej(new Error("読み取り部品を読み込めませんでした（ネット接続を確認してください）"));return}
-const sc=document.createElement("script");sc.src=urls[i];sc.onload=res;sc.onerror=()=>tryLoad(i+1);document.head.appendChild(sc)};
-tryLoad(0);
-});
-return tesseractLoading;
+  if(window.Tesseract)return Promise.resolve();
+  if(!tesseractLoading)tesseractLoading=new Promise((res,rej)=>{
+    const urls=["https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js","https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"];
+    const tryLoad=i=>{if(i>=urls.length){rej(new Error("読み取り部品を読み込めませんでした（ネット接続を確認してください）"));return}
+      const sc=document.createElement("script");sc.src=urls[i];sc.onload=res;sc.onerror=()=>tryLoad(i+1);document.head.appendChild(sc)};
+    tryLoad(0);
+  });
+  return tesseractLoading;
 }
 function normalize(s){
-return s.replace(/[\u3041-\u3096]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+0x60))
-.replace(/[\s・･\-—_.,、。:：;；()（）\[\]「」『』!?！？/／\\|]/g,"")
-.replace(/ー/g,"一")
-.replace(/[ァィゥェォッャュョヮヶ]/g,ch=>({"ァ":"ア","ィ":"イ","ゥ":"ウ","ェ":"エ","ォ":"オ","ッ":"ツ","ャ":"ヤ","ュ":"ユ","ョ":"ヨ","ヮ":"ワ","ヶ":"ケ"}[ch]));
+  return s.replace(/[\u3041-\u3096]/g,ch=>String.fromCharCode(ch.charCodeAt(0)+0x60))
+  .replace(/[\s・･\-—_.,、。:：;；()（）\[\]「」『』!?！？/／\\|]/g,"")
+  .replace(/ー/g,"一")
+  .replace(/[ァィゥェォッャュョヮヶ]/g,ch=>({"ァ":"ア","ィ":"イ","ゥ":"ウ","ェ":"エ","ォ":"オ","ッ":"ツ","ャ":"ヤ","ュ":"ユ","ョ":"ヨ","ヮ":"ワ","ヶ":"ケ"}[ch]));
 }
 function editDistance(a,b){
-const dp=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);
-for(let j=0;j<=b.length;j++)dp[0][j]=j;
-for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
-dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
-return dp[a.length][b.length];
+  const dp=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);
+  for(let j=0;j<=b.length;j++)dp[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+    dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return dp[a.length][b.length];
 }
 function matchNames(ocrText){
-const text=normalize(ocrText);
-const tokens=ocrText.split(/[\s\n]+/).map(normalize).filter(t=>t.length>=2);
-const found=new Map();
-for(const c of CREATURES){
-const n=normalize(c.name);
-if(text.includes(n)){found.set(c.id,{c,kind:"一致"});continue}
-// 画面端で切れた名前（末尾1文字欠け）も拾う
-if(n.length>=5&&text.includes(n.slice(0,-1))){found.set(c.id,{c,kind:"一部一致"});continue}
-if(n.length>=4){
-const limit=n.length>=8?2:1;
-let hit=tokens.some(t=>Math.abs(t.length-n.length)<=limit&&editDistance(t,n)<=limit);
-if(!hit){outer:for(let len=n.length-limit;len<=n.length+limit;len++){for(let i=0;i+len<=text.length;i++){if(editDistance(text.slice(i,i+len),n)<=limit){hit=true;break outer}}}}
-if(hit)found.set(c.id,{c,kind:"推定"});
-}
-}
-return [...found.values()];
+  const text=normalize(ocrText);
+  const tokens=ocrText.split(/[\s\n]+/).map(normalize).filter(t=>t.length>=2);
+  const found=new Map();
+  for(const c of CRE){
+    const n=normalize(c.name);
+    if(text.includes(n)){found.set(c.id,{c,kind:"一致"});continue}
+    if(n.length>=5&&text.includes(n.slice(0,-1))){found.set(c.id,{c,kind:"一部一致"});continue}
+    if(n.length>=4){
+      const limit=n.length>=8?2:1;
+      let hit=tokens.some(t=>Math.abs(t.length-n.length)<=limit&&editDistance(t,n)<=limit);
+      if(!hit){outer:for(let len=n.length-limit;len<=n.length+limit;len++){for(let i=0;i+len<=text.length;i++){if(editDistance(text.slice(i,i+len),n)<=limit){hit=true;break outer}}}}
+      if(hit)found.set(c.id,{c,kind:"推定"});
+    }
+  }
+  return [...found.values()];
 }
 async function preprocess(file,mode){
-const bmp=await createImageBitmap(file);
-const scale=Math.min(2,2600/bmp.width);
-const canvas=document.createElement("canvas");
-canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);
-const ctx=canvas.getContext("2d");
-ctx.drawImage(bmp,0,0,canvas.width,canvas.height);
-const img=ctx.getImageData(0,0,canvas.width,canvas.height),d=img.data;
-for(let i=0;i<d.length;i+=4){
-const lum=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
-const v=mode==="gray"?Math.max(0,Math.min(255,(lum-40)*1.6)):lum<165?0:255;
-d[i]=d[i+1]=d[i+2]=v;
-}
-ctx.putImageData(img,0,0);
-return canvas;
+  const bmp=await createImageBitmap(file);
+  const scale=Math.min(2,2600/bmp.width);
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.round(bmp.width*scale);canvas.height=Math.round(bmp.height*scale);
+  const ctx=canvas.getContext("2d");
+  ctx.drawImage(bmp,0,0,canvas.width,canvas.height);
+  const img=ctx.getImageData(0,0,canvas.width,canvas.height),d=img.data;
+  for(let i=0;i<d.length;i+=4){
+    const lum=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+    const v=mode==="gray"?Math.max(0,Math.min(255,(lum-40)*1.6)):lum<165?0:255;
+    d[i]=d[i+1]=d[i+2]=v;
+  }
+  ctx.putImageData(img,0,0);
+  return canvas;
 }
 async function handleFiles(fileList){
-const files=[...fileList].filter(f=>f.type.startsWith("image/"));
-if(!files.length)return;
-$("ocrResult").innerHTML="";
-try{
-$("ocrStatus").textContent="読み取りの準備中…（初回は少し時間がかかります）";
-await loadTesseract();
-const worker=await Tesseract.createWorker("jpn",1,{
-logger:m=>{if(m.status==="recognizing text")$("ocrStatus").textContent="読み取り中… "+Math.round(m.progress*100)+"%"}
-});
-const all=new Map();
-for(let i=0;i<files.length;i++){
-$("ocrStatus").textContent="読み取り中… "+(i+1)+" / "+files.length+"枚目";
-await worker.setParameters({tessedit_pageseg_mode:"11"});
-for(const mode of ["bin","gray"]){
-const canvas=await preprocess(files[i],mode);
-const {data}=await worker.recognize(canvas);
-for(const hit of matchNames(data.text))if(!all.has(hit.c.id))all.set(hit.c.id,hit);
-}
-}
-await worker.terminate();
-showOcrResult([...all.values()]);
-}catch(err){
-$("ocrStatus").textContent="読み取れませんでした："+err.message;
-}
+  const files=[...fileList].filter(f=>f.type.startsWith("image/"));
+  if(!files.length)return;
+  $("ocrResult").innerHTML="";
+  try{
+    $("ocrStatus").textContent="読み取りの準備中…（初回は少し時間がかかります）";
+    await loadTesseract();
+    const worker=await Tesseract.createWorker("jpn",1,{
+      logger:m=>{if(m.status==="recognizing text")$("ocrStatus").textContent="読み取り中… "+Math.round(m.progress*100)+"%"}
+    });
+    const all=new Map();
+    for(let i=0;i<files.length;i++){
+      $("ocrStatus").textContent="読み取り中… "+(i+1)+" / "+files.length+"枚目";
+      await worker.setParameters({tessedit_pageseg_mode:"11"});
+      for(const mode of ["bin","gray"]){
+        const canvas=await preprocess(files[i],mode);
+        const {data}=await worker.recognize(canvas);
+        for(const hit of matchNames(data.text))if(!all.has(hit.c.id))all.set(hit.c.id,hit);
+      }
+    }
+    await worker.terminate();
+    showOcrResult([...all.values()]);
+  }catch(err){
+    $("ocrStatus").textContent="読み取れませんでした："+err.message;
+  }
 }
 function showOcrResult(hits){
-if(!hits.length){
-$("ocrStatus").textContent="名前を読み取れませんでした。図鑑画面を大きく写したスクリーンショットで試してください。";
-return;
-}
-const nameCount={};CREATURES.forEach(c=>nameCount[c.name]=(nameCount[c.name]||0)+1);
-$("ocrStatus").textContent=hits.length+"件の名前を読み取りました。内容を確認してから反映してください（チェックを外したものは反映されません）。";
-$("ocrResult").innerHTML=
-'<div class="ocrlist">'+hits.map(({c,kind})=>{
-const dup=nameCount[c.name]>1;
-const already=record[c.id]?.got;
-return `<label><input type="checkbox" class="ocrHit" value="${c.id}" ${dup?"":"checked"}>
-${esc(c.name)} <span class="small">${CAT[c.cat]}／${esc(seasonText(c))}／${kind}${dup?"／同名あり（要確認）":""}${already?"／入手済み":""}</span></label>`;
-}).join("")+"</div>"+
-'<button class="primary" id="applyOcr">選んだものを入手済みにする</button>';
-$("applyOcr").addEventListener("click",()=>{
-let n=0;
-document.querySelectorAll(".ocrHit:checked").forEach(cb=>{
-record[cb.value]=record[cb.value]||{};
-if(!record[cb.value].got)n++;
-record[cb.value].got=true;
-});
-save();render();
-$("ocrStatus").textContent=n+"件を新しく入手済みにしました。";
-$("ocrResult").innerHTML="";
-});
+  if(!hits.length){
+    $("ocrStatus").textContent="名前を読み取れませんでした。図鑑画面を大きく写したスクリーンショットで試してください。";
+    return;
+  }
+  const nameCount={};CRE.forEach(c=>nameCount[c.name]=(nameCount[c.name]||0)+1);
+  $("ocrStatus").textContent=hits.length+"件の名前を読み取りました。内容を確認してから反映してください（チェックを外したものは反映されません）。";
+  $("ocrResult").innerHTML=
+  '<div class="ocrlist">'+hits.map(({c,kind})=>{
+    const dup=nameCount[c.name]>1;
+    const already=record.cre[c.id];
+    return `<label><input type="checkbox" class="ocrHit" value="${c.id}" ${dup?"":"checked"}>
+    ${esc(c.name)} <span class="small">${CATN[c.cat]}／${esc(c.season.join("・"))}／${kind}${dup?"／同名あり（要確認）":""}${already?"／入手済み":""}</span></label>`;
+  }).join("")+"</div>"+
+  '<button class="primary" id="applyOcr">選んだものを入手済みにする</button>';
+  $("applyOcr").addEventListener("click",()=>{
+    let n=0;
+    document.querySelectorAll(".ocrHit:checked").forEach(cb=>{
+      if(!record.cre[cb.value])n++;
+      record.cre[cb.value]=1;
+    });
+    save();render();
+    $("ocrStatus").textContent=n+"件を新しく入手済みにしました。";
+    $("ocrResult").innerHTML="";
+  });
 }
 $("files").addEventListener("change",e=>handleFiles(e.target.files));
 const drop=$("drop");
@@ -318,10 +581,10 @@ const drop=$("drop");
 ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("drag")}));
 drop.addEventListener("drop",e=>handleFiles(e.dataTransfer.files));
 document.addEventListener("paste",e=>{
-const files=[...(e.clipboardData?.files||[])];
-if(files.length)handleFiles(files);
+  const files=[...(e.clipboardData?.files||[])];
+  if(files.length&&state.page==="creatures")handleFiles(files);
 });
-render();
+buildPage();
 </script>
 </body>
 </html>
