@@ -375,24 +375,7 @@ function buildPage(){
 }
 $("seg").addEventListener("click",e=>{
   const b=e.target.closest("[data-page]");if(!b||b.dataset.page===state.page)return;
-  state={page:b.dataset.page,subcat:"all",filters:{},shown:60};function setupToggle(btnId,cls,key){
-  const btn=$(btnId);
-  const apply=closed=>{
-    document.body.classList.toggle(cls,closed);
-    btn.textContent=closed?"▼":"▲";
-    btn.setAttribute("aria-expanded",String(!closed));
-  };
-  let closed=false;
-  try{closed=localStorage.getItem(key)==="1"}catch(e){}
-  apply(closed);
-  btn.addEventListener("click",()=>{
-    closed=!closed;apply(closed);
-    try{localStorage.setItem(key,closed?"1":"0")}catch(e){}
-  });
-}
-setupToggle("topToggle","top-closed","petit_book_top_closed");
-setupToggle("toolbarToggle","toolbar-closed","petit_book_toolbar_closed");
-buildPage();
+  state={page:b.dataset.page,subcat:"all",filters:{},shown:60};buildPage();
 });
 $("subcats").addEventListener("click",e=>{
   const b=e.target.closest("[data-subcat]");if(!b)return;
@@ -698,6 +681,23 @@ document.addEventListener("paste",e=>{
   const files=[...(e.clipboardData?.files||[])];
   if(files.length&&state.page==="creatures")handleFiles(files);
 });
+function setupToggle(btnId,cls,key){
+  const btn=$(btnId);
+  const apply=closed=>{
+    document.body.classList.toggle(cls,closed);
+    btn.textContent=closed?"▼":"▲";
+    btn.setAttribute("aria-expanded",String(!closed));
+  };
+  let closed=false;
+  try{closed=localStorage.getItem(key)==="1"}catch(e){}
+  apply(closed);
+  btn.addEventListener("click",()=>{
+    closed=!closed;apply(closed);
+    try{localStorage.setItem(key,closed?"1":"0")}catch(e){}
+  });
+}
+setupToggle("topToggle","top-closed","petit_book_top_closed");
+setupToggle("toolbarToggle","toolbar-closed","petit_book_toolbar_closed");
 buildPage();
 </script>
 </body>
