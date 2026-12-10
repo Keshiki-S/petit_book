@@ -230,11 +230,13 @@ creatures:{en:"Creatures",ja:"生物図鑑",sub:"場所・時間・季節から�
   groups:[
     ["記録",[["un","","入手まだ"],["nomax","","MAXまだ"]],"toggle"],
     ["季節",[["season","春","春（通年を除く）"],["season","夏","夏（通年を除く）"],["season","冬","冬（通年を除く）"]],"single"],
+    ["地域",[["galaxy","ヘシャ","ヘシャ"],["galaxy","タファ","タファ"]],"single"],
     ["イベント",[["lim","","シーズン限定"]],"toggle"],
     ["時間帯",[["time","昼","昼"],["time","夜","夜"]],"single"],
     ["天気",[["weather","雨","雨"],["weather","雪","雪"]],"single"]],
   pass:(x,f)=>(!f.un||!record.cre[x.id])&&(!f.nomax||!record.cmax[x.id])&&(!f.lim||x.limited)
     &&(!f.season||(x.season.includes(f.season)&&!x.season.includes("通年")))
+    &&(!f.galaxy||x.area.startsWith(f.galaxy))
     &&(!f.time||x.time===f.time||x.time==="終日")&&(!f.weather||x.weather===f.weather),
   progress:()=>{const l=subItems(CRE,x=>x.cat);return `入手 ${l.filter(x=>record.cre[x.id]).length} / ${l.length}・MAX ${l.filter(x=>record.cmax[x.id]).length}`}},
 plants:{en:"Plants",ja:"植物図鑑",sub:"色や品質がちがうものも、同じ種類ごとにまとめています。",ph:"名前・色で検索",
