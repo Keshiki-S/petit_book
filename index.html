@@ -9,7 +9,7 @@
 :root{
 --bg:#0f1a45;--paper:#172a66;--paper2:rgba(255,255,255,.08);--ink:#fff6dc;--ink2:#c5cbe8;
 --line:rgba(255,255,255,.13);--acc:#9ad66a;--acc-ink:#10260a;--acc2:#8cc4ff;--acc2-ink:#08204a;
---gold:#ffd84a;--gold-ink:#3a2a00;--star:#ffd84a;
+--gold:#ffd84a;--gold-ink:#3a2a00;--star:#ffd84a;--topH:60px;
 --sky-a:#0d1a4c;--sky-b:#1a3786;
 }
 *{box-sizing:border-box}
@@ -30,7 +30,14 @@ button{cursor:pointer;background:none;border:0;padding:0}
 a{color:var(--acc2)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
 .top{position:sticky;top:0;z-index:100;background:rgba(13,26,76,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.top-in{display:flex;align-items:center;gap:12px;height:60px}
+.top-in{display:flex;align-items:center;gap:12px;height:var(--topH)}
+body.top-closed{--topH:38px}
+body.top-closed .brand-en,body.top-closed .private{display:none}
+body.top-closed .brand .planet{width:24px;height:24px}
+body.top-closed .brand .planet::after{top:10px}
+body.top-closed .brand-ja{font-size:15px}
+body.toolbar-closed .search,body.toolbar-closed #filters{display:none}
+.togglebtn{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--ink2);font-size:13px;font-weight:700}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
 .brand .planet{flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#cfeaff,#6db3f2 45%,#2c5aa6 78%);box-shadow:0 0 0 2px var(--ink),0 0 14px rgba(140,200,255,.55);position:relative}
 .brand .planet::after{content:"";position:absolute;left:-5px;right:-5px;top:16px;height:7px;border:2px solid rgba(255,216,74,.85);border-radius:50%;transform:rotate(-14deg)}
@@ -52,7 +59,7 @@ a{color:var(--acc2)}
 .subcats::-webkit-scrollbar{display:none}
 .subcats button{flex:none;min-height:40px;padding:0 14px;font-weight:700;font-size:14px;color:var(--ink2);border:1.5px solid rgba(255,255,255,.1);border-radius:999px;background:var(--paper)}
 .subcats button.on{border-color:var(--acc2);background:var(--acc2);color:var(--acc2-ink)}
-.toolbar{position:sticky;top:60px;z-index:50;padding:10px 0 8px;background:rgba(15,26,69,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.toolbar{position:sticky;top:var(--topH);z-index:50;padding:10px 0 8px;background:rgba(15,26,69,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .search{display:flex;align-items:center;gap:8px;padding:0 16px;min-height:46px;background:var(--paper);border:1.5px solid rgba(255,255,255,.1);color:var(--ink2);border-radius:999px}
 .search:focus-within{border-color:var(--acc2)}
 .search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px}
@@ -148,7 +155,7 @@ footer{padding:8px 0 40px;color:var(--ink2);font-size:12px;line-height:1.8}
 <body>
 <header class="top"><div class="wrap top-in">
 <div class="brand"><div class="planet" aria-hidden="true"></div><span><span class="brand-ja">ぷちぷら図鑑</span><span class="brand-en">Petitpla Dex</span></span></div>
-<span class="private">身内用</span>
+<span class="private">身内用</span><button class="togglebtn" id="topToggle" aria-expanded="true" aria-label="ヘッダーを開閉">▲</button>
 </div></header>
 
 <section class="ph"><div class="wrap">
@@ -163,7 +170,7 @@ footer{padding:8px 0 40px;color:var(--ink2);font-size:12px;line-height:1.8}
 <label class="search"><span aria-hidden="true">🔍</span><input type="search" id="q" placeholder="名前・場所で検索"></label>
 <div id="filters"></div>
 <div class="listhead"><span><b id="count"></b> 件　<span id="progressText"></span></span>
-<label class="sortsel">並び替え <select id="sort" aria-label="並び替え"></select></label></div>
+<span style="display:flex;align-items:center;gap:8px"><label class="sortsel">並び替え <select id="sort" aria-label="並び替え"></select></label><button class="togglebtn" id="toolbarToggle" aria-expanded="true" aria-label="検索・絞り込みを開閉">▲</button></span></div>
 </div></div>
 
 <main class="wrap">
@@ -368,7 +375,24 @@ function buildPage(){
 }
 $("seg").addEventListener("click",e=>{
   const b=e.target.closest("[data-page]");if(!b||b.dataset.page===state.page)return;
-  state={page:b.dataset.page,subcat:"all",filters:{},shown:60};buildPage();
+  state={page:b.dataset.page,subcat:"all",filters:{},shown:60};function setupToggle(btnId,cls,key){
+  const btn=$(btnId);
+  const apply=closed=>{
+    document.body.classList.toggle(cls,closed);
+    btn.textContent=closed?"▼":"▲";
+    btn.setAttribute("aria-expanded",String(!closed));
+  };
+  let closed=false;
+  try{closed=localStorage.getItem(key)==="1"}catch(e){}
+  apply(closed);
+  btn.addEventListener("click",()=>{
+    closed=!closed;apply(closed);
+    try{localStorage.setItem(key,closed?"1":"0")}catch(e){}
+  });
+}
+setupToggle("topToggle","top-closed","petit_book_top_closed");
+setupToggle("toolbarToggle","toolbar-closed","petit_book_toolbar_closed");
+buildPage();
 });
 $("subcats").addEventListener("click",e=>{
   const b=e.target.closest("[data-subcat]");if(!b)return;
