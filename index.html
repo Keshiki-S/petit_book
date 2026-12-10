@@ -31,11 +31,9 @@ a{color:var(--acc2)}
 .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
 .top{position:sticky;top:0;z-index:100;background:rgba(13,26,76,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .top-in{display:flex;align-items:center;gap:12px;height:var(--topH)}
-body.top-closed{--topH:38px}
-body.top-closed .brand-en,body.top-closed .private{display:none}
-body.top-closed .brand .planet{width:24px;height:24px}
-body.top-closed .brand .planet::after{top:10px}
-body.top-closed .brand-ja{font-size:15px}
+body.top-closed .ph{display:none}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:120;width:48px;height:48px;border-radius:999px;border:1.5px solid rgba(255,255,255,.2);background:rgba(23,42,102,.92);color:var(--ink);font-size:18px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.45);display:none}
+#toTop.show{display:block}
 body.toolbar-closed .search,body.toolbar-closed #filters{display:none}
 .togglebtn{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:999px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--ink2);font-size:13px;font-weight:700}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
@@ -201,6 +199,7 @@ footer{padding:8px 0 40px;color:var(--ink2);font-size:12px;line-height:1.8}
 参考：<a href="https://ram1x7.github.io/petitplalist/zukan/creatures/">ぷちぷら図鑑</a>／画像・名前等の権利は HoYoverse / ©COGNOSPHERE に帰属します。
 </div></footer>
 
+<button id="toTop" aria-label="ページTOPへ戻る">↑</button>
 <dialog id="detail"><div class="detail" id="detailBody"></div></dialog>
 <script src="data.js?v=20261208-2"></script>
 <script>
@@ -698,6 +697,9 @@ function setupToggle(btnId,cls,key){
 }
 setupToggle("topToggle","top-closed","petit_book_top_closed");
 setupToggle("toolbarToggle","toolbar-closed","petit_book_toolbar_closed");
+const toTop=$("toTop");
+addEventListener("scroll",()=>toTop.classList.toggle("show",scrollY>400),{passive:true});
+toTop.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
 buildPage();
 </script>
 </body>
